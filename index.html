@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Interest Calculator</div>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="icon-sun">&#9728;</span>
+                <span class="icon-moon">&#9790;</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs" role="tablist">
+            <button class="tab active" data-tab="simple" role="tab">Simple Interest</button>
+            <button class="tab" data-tab="compound" role="tab">Compound Interest</button>
+            <button class="tab" data-tab="emi" role="tab">EMI</button>
+            <button class="tab" data-tab="fd" role="tab">Fixed Deposit</button>
+            <button class="tab" data-tab="rd" role="tab">Recurring Deposit</button>
+            <button class="tab" data-tab="sip" role="tab">SIP</button>
+            <button class="tab" data-tab="ppf" role="tab">PPF</button>
+            <button class="tab" data-tab="epf" role="tab">EPF</button>
+        </nav>
+
+        <div class="calculator-wrapper">
+            <div class="calc-panel">
+                <!-- Simple Interest -->
+                <section class="tab-content active" id="tab-simple">
+                    <h2>Simple Interest Calculator</h2>
+                    <p class="formula">Formula: SI = (P &times; R &times; T) / 100</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="si-principal">Principal Amount (₹)</label>
+                            <input type="number" id="si-principal" value="100000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="si-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="si-rate" value="8" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="si-time">Time Period</label>
+                            <div class="input-group">
+                                <input type="number" id="si-time" value="5" min="1">
+                                <select id="si-time-unit">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcSimple()">Calculate</button>
+                </section>
+
+                <!-- Compound Interest -->
+                <section class="tab-content" id="tab-compound">
+                    <h2>Compound Interest Calculator</h2>
+                    <p class="formula">Formula: A = P(1 + r/n)<sup>nt</sup></p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="ci-principal">Principal Amount (₹)</label>
+                            <input type="number" id="ci-principal" value="100000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="ci-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="ci-rate" value="8" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="ci-time">Time Period</label>
+                            <div class="input-group">
+                                <input type="number" id="ci-time" value="5" min="1">
+                                <select id="ci-time-unit">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="ci-freq">Compounding Frequency</label>
+                            <select id="ci-freq">
+                                <option value="1">Annually</option>
+                                <option value="2">Semi-Annually</option>
+                                <option value="4">Quarterly</option>
+                                <option value="12">Monthly</option>
+                                <option value="365">Daily</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcCompound()">Calculate</button>
+                </section>
+
+                <!-- EMI -->
+                <section class="tab-content" id="tab-emi">
+                    <h2>EMI Calculator</h2>
+                    <p class="formula">Formula: EMI = P &times; r &times; (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> - 1)</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="emi-principal">Loan Amount (₹)</label>
+                            <input type="number" id="emi-principal" value="1000000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="emi-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="emi-rate" value="9" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="emi-tenure">Loan Tenure</label>
+                            <div class="input-group">
+                                <input type="number" id="emi-tenure" value="20" min="1">
+                                <select id="emi-tenure-unit">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcEMI()">Calculate</button>
+                </section>
+
+                <!-- Fixed Deposit -->
+                <section class="tab-content" id="tab-fd">
+                    <h2>Fixed Deposit Calculator</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="fd-principal">Deposit Amount (₹)</label>
+                            <input type="number" id="fd-principal" value="100000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="fd-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="fd-rate" value="7" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="fd-time">Time Period</label>
+                            <div class="input-group">
+                                <input type="number" id="fd-time" value="5" min="1">
+                                <select id="fd-time-unit">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="fd-freq">Compounding Frequency</label>
+                            <select id="fd-freq">
+                                <option value="4" selected>Quarterly</option>
+                                <option value="1">Annually</option>
+                                <option value="2">Semi-Annually</option>
+                                <option value="12">Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcFD()">Calculate</button>
+                </section>
+
+                <!-- Recurring Deposit -->
+                <section class="tab-content" id="tab-rd">
+                    <h2>Recurring Deposit Calculator</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="rd-monthly">Monthly Deposit (₹)</label>
+                            <input type="number" id="rd-monthly" value="5000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="rd-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="rd-rate" value="7" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="rd-time">Time Period</label>
+                            <div class="input-group">
+                                <input type="number" id="rd-time" value="5" min="1">
+                                <select id="rd-time-unit">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcRD()">Calculate</button>
+                </section>
+
+                <!-- SIP -->
+                <section class="tab-content" id="tab-sip">
+                    <h2>SIP Calculator</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="sip-monthly">Monthly Investment (₹)</label>
+                            <input type="number" id="sip-monthly" value="5000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="sip-rate">Expected Return Rate (% p.a.)</label>
+                            <input type="number" id="sip-rate" value="12" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="sip-time">Time Period (Years)</label>
+                            <input type="number" id="sip-time" value="10" min="1">
+                        </div>
+                        <div class="field">
+                            <label for="sip-stepup">Annual Step-up (%)</label>
+                            <input type="number" id="sip-stepup" value="0" min="0" step="1">
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcSIP()">Calculate</button>
+                </section>
+
+                <!-- PPF -->
+                <section class="tab-content" id="tab-ppf">
+                    <h2>PPF Calculator</h2>
+                    <p class="note">PPF has a 15-year lock-in period. Current rate: 7.1% p.a. (compounded annually). Min ₹500 / Max ₹1,50,000 per year.</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="ppf-yearly">Yearly Investment (₹)</label>
+                            <input type="number" id="ppf-yearly" value="150000" min="500" max="150000">
+                        </div>
+                        <div class="field">
+                            <label for="ppf-rate">Rate of Interest (% p.a.)</label>
+                            <input type="number" id="ppf-rate" value="7.1" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label for="ppf-time">Time Period (Years)</label>
+                            <input type="number" id="ppf-time" value="15" min="15" max="50">
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcPPF()">Calculate</button>
+                </section>
+
+                <!-- EPF -->
+                <section class="tab-content" id="tab-epf">
+                    <h2>EPF Calculator</h2>
+                    <p class="note">Employee contributes 12% of Basic Salary. Employer contributes 3.67% to EPF. Current EPF rate: 8.25% p.a.</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="epf-salary">Basic Salary (₹ / month)</label>
+                            <input type="number" id="epf-salary" value="25000" min="0">
+                        </div>
+                        <div class="field">
+                            <label for="epf-rate">EPF Interest Rate (% p.a.)</label>
+                            <input type="number" id="epf-rate" value="8.25" min="0" step="0.01">
+                        </div>
+                        <div class="field">
+                            <label for="epf-age">Your Current Age</label>
+                            <input type="number" id="epf-age" value="25" min="18" max="58">
+                        </div>
+                        <div class="field">
+                            <label for="epf-retire">Retirement Age</label>
+                            <input type="number" id="epf-retire" value="58" min="19" max="60">
+                        </div>
+                        <div class="field">
+                            <label for="epf-stepup">Annual Salary Increment (%)</label>
+                            <input type="number" id="epf-stepup" value="5" min="0" step="1">
+                        </div>
+                    </div>
+                    <button class="btn-calc" onclick="calcEPF()">Calculate</button>
+                </section>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel" id="results-panel">
+                <div class="results-placeholder">
+                    <p>Enter values and click <strong>Calculate</strong> to see results.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breakdown Table -->
+        <div class="breakdown-section" id="breakdown-section" style="display:none;">
+            <h3 id="breakdown-title">Year-by-Year Breakdown</h3>
+            <div class="table-wrapper">
+                <table id="breakdown-table">
+                    <thead id="breakdown-thead"></thead>
+                    <tbody id="breakdown-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Interest Calculator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
